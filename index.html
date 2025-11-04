@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kayden Rodrick - Personal Website</title>
+    <link rel="stylesheet" href="CSS/style.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .homepage-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .navigation {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            margin-bottom: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .hero-section {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .profile-section {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .profile-image-container {
+            text-align: center;
+        }
+
+        .profile-image {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #667eea;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .profile-image:hover {
+            transform: scale(1.05);
+        }
+
+        .profile-placeholder {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 1.2rem;
+            border: 5px solid #667eea;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            margin: 0 auto;
+        }
+
+        .profile-info h1 {
+            color: #1e3c72;
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            font-weight: 700;
+        }
+
+        .profile-info .subtitle {
+            color: #2a5298;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .profile-info p {
+            color: #666;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        .welcome-video-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .welcome-video-section h2 {
+            color: #333;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            height: 0;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            margin: 30px auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        .video-placeholder h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .video-placeholder p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin: 5px 0;
+        }
+
+        .hobbies-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .hobbies-section h2 {
+            color: #333;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .hobbies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .hobby-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 2px solid #e9ecef;
+        }
+
+        .hobby-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            border-color: #667eea;
+        }
+
+        .hobby-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .hobby-image-placeholder {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .hobby-card h3 {
+            color: #333;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .hobby-card p {
+            color: #666;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .professional-intro {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .professional-intro h2 {
+            color: #333;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .intro-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .intro-text {
+            font-size: 1.2rem;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .intro-text p {
+            margin-bottom: 20px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-left: 5px solid #667eea;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .highlight-box h4 {
+            color: #667eea;
+            margin-top: 0;
+            font-size: 1.3rem;
+        }
+
+        .skills-interests {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px solid #e9ecef;
+        }
+
+        .skills-interests h4 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background: #667eea;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            .profile-section {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .intro-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .hobbies-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .profile-info h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="homepage-container">
+        <!-- Navigation -->
+        <nav class="navigation">
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="career.html">Career</a>
+                <a href="resume.html">Resume</a>
+                <a href="hobbies.html">Hobbies</a>
+                <a href="game.html">Games</a>
+                <a href="dicover.html">Discover</a>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="profile-section">
+                <div class="profile-image-container">
+                    <!-- Replace with your actual headshot -->
+                    <div class="profile-placeholder">
+                        <span style="font-size: 3rem; margin-bottom: 10px;">📸</span>
+                        <span>Professional Headshot</span>
+                        <span style="font-size: 0.9rem; opacity: 0.8; margin-top: 5px;">Add your photo here</span>
+                    </div>
+                    <!-- 
+                    Uncomment and use this when you have your headshot:
+                    <img src="images/headshot.jpg" alt="Kayden Rodrick" class="profile-image">
+                    -->
+                </div>
+                
+                <div class="profile-info">
+                    <h1>Kayden Rodrick</h1>
+                    <div class="subtitle">Health Management Student | University of Minnesota Duluth</div>
+                    <p>Welcome to my professional portfolio! I'm Kayden Rodrick, a dedicated Health Management student at the University of Minnesota Duluth, originally from Zumbrota, Minnesota. I'm passionate about healthcare administration, outdoor adventures, and continuous learning. This site showcases my academic journey, professional interests, and personal development as I prepare for a career in healthcare management.</p>
+                    
+                    <div class="highlight-box">
+                        <h4>🎯 Professional Mission</h4>
+                        <p>I am committed to developing expertise in healthcare management while maintaining a balanced approach to personal growth. My goal is to contribute to improving healthcare systems and patient outcomes through effective leadership, strategic thinking, and innovative solutions.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Welcome Video Section -->
+        <section class="welcome-video-section">
+            <h2>🎥 Welcome Video</h2>
+            <p>Get to know me better through this personal introduction!</p>
+            
+            <div class="video-container">
+                <!-- Replace this placeholder with your actual welcome video -->
+                <div class="video-placeholder">
+                    <h3>🎬 Personal Introduction Video</h3>
+                    <p>Your welcome video will be embedded here</p>
+                    <p><em>To add your video: Replace this placeholder with an iframe or video element</em></p>
+                </div>
+                <!-- 
+                Uncomment and modify this when you have your video:
+                <iframe src="YOUR_VIDEO_URL_HERE" 
+                        title="Welcome Video - Kayden Rodrick" 
+                        allowfullscreen>
+                </iframe>
+                -->
+            </div>
+            
+            <p style="color: #666; font-style: italic;">In this video, I share my background, interests, and what you can expect to find on this website. It's a great way to get to know me personally!</p>
+        </section>
+
+        <!-- Hobbies Section -->
+        <section class="hobbies-section">
+            <h2>🎯 Personal Interests & Hobbies</h2>
+            <div class="hobbies-grid">
+                <!-- Basketball Hobby -->
+                <div class="hobby-card">
+                    <div class="hobby-image-placeholder">
+                        <span style="font-size: 3rem; margin-bottom: 10px;">🏀</span>
+                        <span>Basketball Action Photo</span>
+                        <span style="font-size: 0.9rem; opacity: 0.8; margin-top: 5px;">Add your basketball photo here</span>
+                    </div>
+                    <!-- 
+                    Uncomment and use this when you have your basketball photo:
+                    <img src="images/basketball.jpg" alt="Playing Basketball" class="hobby-image">
+                    -->
+                    <h3>🏀 Basketball</h3>
+                    <p>Basketball has been a constant passion in my life since childhood. I love the fast-paced action, strategic teamwork, and the continuous challenge to improve my skills. Whether playing pickup games at local courts or following NBA games, basketball keeps me active and engaged. The sport has taught me valuable lessons about perseverance, collaboration, and pushing through challenges. I appreciate both the competitive aspects and the camaraderie that comes with playing alongside friends and teammates.</p>
+                </div>
+
+                <!-- Hiking Hobby -->
+                <div class="hobby-card">
+                    <div class="hobby-image-placeholder">
+                        <span style="font-size: 3rem; margin-bottom: 10px;">🥾</span>
+                        <span>Hiking Adventure Photo</span>
+                        <span style="font-size: 0.9rem; opacity: 0.8; margin-top: 5px;">Add your hiking photo here</span>
+                    </div>
+                    <!-- 
+                    Uncomment and use this when you have your hiking photo:
+                    <img src="images/hiking.jpg" alt="Hiking Adventure" class="hobby-image">
+                    -->
+                    <h3>🥾 Hiking</h3>
+                    <p>Hiking provides me with an excellent opportunity to connect with nature while maintaining physical fitness. I enjoy exploring diverse trails, from accessible day hikes to more challenging multi-day backpacking adventures. The sense of accomplishment from reaching a summit or discovering a hidden waterfall is incredibly rewarding. Living near the North Shore of Lake Superior offers access to some of the most spectacular scenery, and I regularly explore the Superior Hiking Trail and surrounding state parks.</p>
+                </div>
+
+                <!-- Reading Hobby -->
+                <div class="hobby-card">
+                    <div class="hobby-image-placeholder">
+                        <span style="font-size: 3rem; margin-bottom: 10px;">📚</span>
+                        <span>Reading & Study Photo</span>
+                        <span style="font-size: 0.9rem; opacity: 0.8; margin-top: 5px;">Add your reading photo here</span>
+                    </div>
+                    <!-- 
+                    Uncomment and use this when you have your reading photo:
+                    <img src="images/reading.jpg" alt="Reading and Studying" class="hobby-image">
+                    -->
+                    <h3>📚 Reading</h3>
+                    <p>Reading is a fundamental part of my personal and professional development. I enjoy exploring both fiction and non-fiction works, with particular interest in healthcare management, leadership, and personal development literature. Reading helps me stay informed about industry trends, expand my knowledge base, and develop critical thinking skills essential for my career in health management. I also appreciate the mental stimulation and relaxation that comes from getting lost in a good book.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Professional Introduction -->
+        <section class="professional-intro">
+            <h2>👨‍🎓 Professional Introduction & Overview</h2>
+            <div class="intro-content">
+                <div class="intro-text">
+                    <p>As a dedicated Health Management student at the University of Minnesota Duluth, I am committed to developing expertise in healthcare administration and leadership. Originally from Zumbrota, Minnesota, I chose UMD for its exceptional healthcare management program, supportive academic environment, and the unique opportunity to study in a region known for healthcare innovation.</p>
+                    
+                    <p>My educational journey in Health Management has provided me with a comprehensive understanding of healthcare systems, policy, finance, and organizational leadership. I am passionate about improving healthcare delivery and patient outcomes through effective management strategies and innovative solutions.</p>
+                    
+                    <p>My time at UMD has been transformative, allowing me to develop critical analytical skills, build professional relationships, and gain practical insights into the healthcare industry. I am excited about the opportunities ahead and committed to making a meaningful impact in healthcare management.</p>
+                </div>
+                
+                <div class="skills-interests">
+                    <h4>🎯 Health Management Focus Areas</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Healthcare Administration</span>
+                        <span class="skill-tag">Health Policy</span>
+                        <span class="skill-tag">Healthcare Finance</span>
+                        <span class="skill-tag">Quality Improvement</span>
+                        <span class="skill-tag">Leadership</span>
+                        <span class="skill-tag">Data Analysis</span>
+                        <span class="skill-tag">Strategic Planning</span>
+                        <span class="skill-tag">Patient Care Coordination</span>
+                    </div>
+                    
+                    <h4 style="margin-top: 25px;">🌟 Professional Goals</h4>
+                    <ul style="color: #666; line-height: 1.6;">
+                        <li>Excel in Health Management coursework and maintain academic excellence</li>
+                        <li>Develop expertise in healthcare operations and administration</li>
+                        <li>Gain practical experience through internships and healthcare projects</li>
+                        <li>Build a professional network in the healthcare industry</li>
+                        <li>Prepare for leadership roles in healthcare organizations</li>
+                        <li>Contribute to improving healthcare delivery and patient outcomes</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2024 Kayden Rodrick. All rights reserved.</p>
+            <p>Thank you for visiting my website! Feel free to explore the other pages to learn more about me.</p>
+        </footer>
+    </div>
+</body>
+</html>

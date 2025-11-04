@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discover UMD & Duluth - Kayden's Website</title>
+    <link rel="stylesheet" href="CSS/style.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+        }
+
+        .discover-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .navigation {
+            background: #333;
+            padding: 15px 0;
+            margin-bottom: 30px;
+            border-radius: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: background-color 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            background-color: #1e3c72;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 40px 0;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .content-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .content-card h2 {
+            color: #1e3c72;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-align: center;
+            border-bottom: 3px solid #1e3c72;
+            padding-bottom: 10px;
+        }
+
+        .content-card h3 {
+            color: #2a5298;
+            font-size: 1.5rem;
+            margin: 25px 0 15px 0;
+        }
+
+        .content-card p {
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-left: 5px solid #1e3c72;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+
+        .highlight-box h4 {
+            color: #1e3c72;
+            margin-top: 0;
+            font-size: 1.2rem;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            height: 0;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            margin: 20px 0;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        .video-placeholder h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .video-placeholder p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .feature-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+
+        .feature-item:hover {
+            border-color: #1e3c72;
+            transform: translateY(-3px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .feature-item h4 {
+            color: #1e3c72;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .feature-item p {
+            color: #666;
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        .experience-timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .experience-timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #1e3c72;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+            padding-left: 30px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -22px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            background: #1e3c72;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #1e3c72;
+        }
+
+        .timeline-item h4 {
+            color: #1e3c72;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .timeline-item p {
+            color: #333;
+            margin: 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            border-radius: 15px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .content-card {
+                padding: 20px;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="discover-container">
+        <!-- Navigation -->
+        <nav class="navigation">
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="career.html">Career</a>
+                <a href="resume.html">Resume</a>
+                <a href="hobbies.html">Hobbies</a>
+                <a href="game.html">Games</a>
+                <a href="dicover.html">Discover</a>
+            </div>
+        </nav>
+
+        <!-- Header -->
+        <header class="header">
+            <h1>🏫 Discover UMD & Duluth</h1>
+            <p>Exploring the University of Minnesota Duluth and the beautiful North Shore</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="content-grid">
+            <!-- Why UMD Section -->
+            <div class="content-card">
+                <h2>Why I Chose University of Minnesota Duluth</h2>
+                
+                <p>Choosing the University of Minnesota Duluth was one of the best decisions I've made for my academic and personal growth. Here's what drew me to this incredible institution:</p>
+
+                <div class="highlight-box">
+                    <h4>🎓 Academic Excellence</h4>
+                    <p>UMD offers outstanding programs with dedicated faculty who are passionate about teaching and research. The university's commitment to academic excellence and hands-on learning opportunities made it the perfect choice for my educational journey.</p>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <span class="feature-icon">🏛️</span>
+                        <h4>Strong Programs</h4>
+                        <p>Top-ranked programs in various fields with excellent faculty support</p>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">🤝</span>
+                        <h4>Community Feel</h4>
+                        <p>Smaller class sizes and a close-knit campus community</p>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">💰</span>
+                        <h4>Value</h4>
+                        <p>Excellent education at an affordable price point</p>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">🌲</span>
+                        <h4>Location</h4>
+                        <p>Beautiful campus surrounded by nature and outdoor opportunities</p>
+                    </div>
+                </div>
+
+                <h3>Personal Connection</h3>
+                <p>When I visited UMD, I immediately felt at home. The campus atmosphere, the friendliness of the students and staff, and the beautiful setting all confirmed that this was where I belonged. The university's values of inclusivity, innovation, and community engagement align perfectly with my own goals and aspirations.</p>
+            </div>
+
+            <!-- Duluth Area Section -->
+            <div class="content-card">
+                <h2>What I Love About Duluth & the Surrounding Area</h2>
+                
+                <p>Duluth is more than just a college town – it's a vibrant community with endless opportunities for adventure, learning, and personal growth. Here's what makes this area so special:</p>
+
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-number">🌊</span>
+                        <div class="stat-label">Lake Superior</div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">🏔️</span>
+                        <div class="stat-label">North Shore</div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">🌲</span>
+                        <div class="stat-label">Outdoor Paradise</div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">🎭</span>
+                        <div class="stat-label">Arts & Culture</div>
+                    </div>
+                </div>
+
+                <h3>🌊 Lake Superior & Waterfront</h3>
+                <p>The world's largest freshwater lake is literally in our backyard! I love spending time at Canal Park, watching the ships come in, and enjoying the beautiful sunsets over the water. The Lakewalk provides miles of scenic trails perfect for running, biking, or just taking a peaceful stroll.</p>
+
+                <h3>🏔️ North Shore Adventures</h3>
+                <p>The North Shore of Lake Superior offers some of the most breathtaking scenery in the country. From hiking the Superior Hiking Trail to exploring the many state parks, waterfalls, and scenic overlooks, there's always a new adventure waiting just a short drive away.</p>
+
+                <h3>🏙️ Downtown Duluth</h3>
+                <p>Downtown Duluth has a unique charm with its historic buildings, local shops, restaurants, and breweries. The area has been revitalized in recent years, creating a vibrant urban environment while maintaining its small-town feel.</p>
+
+                <div class="highlight-box">
+                    <h4>🌟 Four Seasons of Beauty</h4>
+                    <p>Duluth offers something special in every season – from the vibrant fall colors and winter snow activities to the refreshing summer lake breezes and the renewal of spring. Each season brings its own unique beauty and recreational opportunities.</p>
+                </div>
+            </div>
+
+            <!-- UMD Marketing Video Section -->
+            <div class="content-card">
+                <h2>30-Second UMD Marketing Video</h2>
+                <p>Here's our team's 30-second marketing video showcasing what makes UMD special:</p>
+                
+                <div class="video-container">
+                    <!-- Replace this placeholder with your actual video -->
+                    <div class="video-placeholder">
+                        <h3>🎥 UMD Marketing Video</h3>
+                        <p>Your 30-second UMD marketing video will be embedded here</p>
+                        <p><em>To add your video: Replace this placeholder with an iframe or video element</em></p>
+                    </div>
+                    <!-- 
+                    Uncomment and modify this when you have your video:
+                    <iframe src="YOUR_VIDEO_URL_HERE" 
+                            title="UMD Marketing Video" 
+                            allowfullscreen>
+                    </iframe>
+                    -->
+                </div>
+
+                <div class="highlight-box">
+                    <h4>📝 Video Description</h4>
+                    <p><strong>Team Project:</strong> This 30-second marketing video was created as a collaborative effort, highlighting UMD's key strengths, beautiful campus, and unique opportunities. The video showcases why students choose UMD and what makes our university community so special.</p>
+                </div>
+            </div>
+
+            <!-- Personal Experiences Section -->
+            <div class="content-card">
+                <h2>My Personal Experiences & Campus Highlights</h2>
+                
+                <p>My time at UMD has been filled with incredible experiences, meaningful connections, and personal growth. Here are some of the highlights that have made my journey unforgettable:</p>
+
+                <div class="experience-timeline">
+                    <div class="timeline-item">
+                        <h4>🎓 First Day on Campus</h4>
+                        <p>The excitement of moving into the dorms, meeting my roommate, and exploring the beautiful campus for the first time. The welcoming atmosphere immediately made me feel like I belonged.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>📚 Favorite Classes & Professors</h4>
+                        <p>From engaging lectures to hands-on labs, I've had the opportunity to learn from passionate professors who truly care about student success. The small class sizes have allowed for meaningful interactions and personalized learning.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>🏀 Campus Recreation & Sports</h4>
+                        <p>Taking advantage of UMD's excellent recreation facilities, from the basketball courts to the fitness center. The intramural sports programs have been a great way to stay active and meet new people.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>🌲 Outdoor Adventures</h4>
+                        <p>Exploring the North Shore with friends, hiking the Superior Hiking Trail, and discovering hidden waterfalls. The natural beauty surrounding Duluth has provided countless opportunities for adventure and reflection.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>🎭 Campus Events & Activities</h4>
+                        <p>From homecoming celebrations to cultural events and guest speakers, UMD's vibrant campus life has enriched my college experience and helped me grow both academically and personally.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>🤝 Building Lasting Friendships</h4>
+                        <p>The close-knit community at UMD has allowed me to form deep, meaningful friendships with classmates, roommates, and fellow students who share similar interests and goals.</p>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <h4>💡 What Makes UMD Special</h4>
+                    <p>What truly sets UMD apart is the combination of academic excellence, natural beauty, and a supportive community. It's a place where you can pursue your dreams while being surrounded by people who genuinely care about your success. The university's commitment to student development, both inside and outside the classroom, creates an environment where you can thrive and discover your potential.</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2024 Kayden's Personal Website. All rights reserved.</p>
+            <p>Go Bulldogs! 🐕</p>
+        </footer>
+    </div>
+</body>
+</html>

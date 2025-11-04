@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Hobbies - Kayden's Website</title>
+    <link rel="stylesheet" href="CSS/style.css">
+    <style>
+        .hobbies-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .hobbies-header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 40px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+        }
+        
+        .hobbies-header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .hobbies-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .hobbies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .hobby-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .hobby-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .hobby-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .hobby-card h3 {
+            color: #333;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .hobby-card p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .hobby-skills {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .hobby-skills h4 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .skill-tag {
+            background: #667eea;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .navigation {
+            background: #333;
+            padding: 15px 0;
+            margin-bottom: 30px;
+            border-radius: 10px;
+        }
+        
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: background-color 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .nav-links a:hover {
+            background-color: #667eea;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            margin-top: 50px;
+        }
+        
+        @media (max-width: 768px) {
+            .hobbies-header h1 {
+                font-size: 2rem;
+            }
+            
+            .hobbies-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hobbies-container">
+        <!-- Navigation -->
+        <nav class="navigation">
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="career.html">Career</a>
+                <a href="resume.html">Resume</a>
+                <a href="hobbies.html">Hobbies</a>
+                <a href="game.html">Games</a>
+                <a href="dicover.html">Discover</a>
+            </div>
+        </nav>
+
+        <!-- Header -->
+        <header class="hobbies-header">
+            <h1>My Hobbies</h1>
+            <p>Exploring my passions and interests beyond work</p>
+        </header>
+
+        <!-- Hobbies Grid -->
+        <main class="hobbies-grid">
+            <!-- Basketball -->
+            <div class="hobby-card">
+                <div class="hobby-icon">🏀</div>
+                <h3>Basketball</h3>
+                
+                <!-- Basketball Photo -->
+                <div style="text-align: center; margin: 20px 0;">
+                    <img src="images/basketball.jpg/203-Kayden-Rodrick-scaled.webp" 
+                         alt="Kayden Rodrick Basketball Photo" 
+                         style="width: 100%; max-width: 400px; height: auto; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); margin-bottom: 15px;">
+                    <p style="font-style: italic; color: #666; font-size: 0.9rem; margin: 10px 0;">Professional basketball photo from my playing days</p>
+                </div>
+                
+                <p>Basketball has been a constant passion in my life since childhood. I love the fast-paced action, strategic teamwork, and the continuous challenge to improve my skills. Whether playing pickup games at local courts or following NBA games, basketball keeps me active and engaged. The sport has taught me valuable lessons about perseverance, collaboration, and pushing through challenges.</p>
+                <div class="hobby-skills">
+                    <h4>Basketball Skills & Interests:</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Pickup Games</span>
+                        <span class="skill-tag">Shooting</span>
+                        <span class="skill-tag">Ball Handling</span>
+                        <span class="skill-tag">Team Play</span>
+                        <span class="skill-tag">NBA Fan</span>
+                        <span class="skill-tag">Fitness</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hiking -->
+            <div class="hobby-card">
+                <div class="hobby-icon">🥾</div>
+                <h3>Hiking</h3>
+                
+                <!-- Hiking Photo -->
+                <div style="text-align: center; margin: 20px 0;">
+                    <img src="images/Hiking.jpg/IMG_4161.jpg" 
+                         alt="Kayden Rodrick Hiking Photo" 
+                         style="width: 100%; max-width: 400px; height: auto; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); margin-bottom: 15px;">
+                    <p style="font-style: italic; color: #666; font-size: 0.9rem; margin: 10px 0;">Exploring the beautiful trails and natural landscapes</p>
+                </div>
+                
+                <p>Hiking provides me with an excellent opportunity to connect with nature while maintaining physical fitness. I enjoy exploring diverse trails, from accessible day hikes to more challenging multi-day backpacking adventures. The sense of accomplishment from reaching a summit or discovering a hidden waterfall is incredibly rewarding. Living near the North Shore of Lake Superior offers access to some of the most spectacular scenery.</p>
+                <div class="hobby-skills">
+                    <h4>Hiking Experiences:</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Day Hikes</span>
+                        <span class="skill-tag">Backpacking</span>
+                        <span class="skill-tag">Trail Navigation</span>
+                        <span class="skill-tag">Camping</span>
+                        <span class="skill-tag">Photography</span>
+                        <span class="skill-tag">Nature Appreciation</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reading -->
+            <div class="hobby-card">
+                <div class="hobby-icon">📚</div>
+                <h3>Reading</h3>
+                <p>Reading is a fundamental part of my personal and professional development. I enjoy exploring both fiction and non-fiction works, with particular interest in healthcare management, leadership, and personal development literature. Reading helps me stay informed about industry trends, expand my knowledge base, and develop critical thinking skills essential for my career in health management.</p>
+                <div class="hobby-skills">
+                    <h4>Reading Interests:</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Healthcare Management</span>
+                        <span class="skill-tag">Leadership</span>
+                        <span class="skill-tag">Personal Development</span>
+                        <span class="skill-tag">Industry Trends</span>
+                        <span class="skill-tag">Critical Thinking</span>
+                        <span class="skill-tag">Professional Growth</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2024 Kayden's Personal Website. All rights reserved.</p>
+            <p>Thanks for exploring my hobbies and interests!</p>
+        </footer>
+    </div>
+</body>
+</html>
+
+
+
+
+

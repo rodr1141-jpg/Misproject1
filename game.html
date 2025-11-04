@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basketball Shooting Game - Kayden's Website</title>
+    <link rel="stylesheet" href="CSS/style.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .game-container {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            text-align: center;
+            max-width: 800px;
+            width: 90%;
+        }
+
+        .game-header {
+            margin-bottom: 30px;
+        }
+
+        .game-header h1 {
+            color: #1e3c72;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .game-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        #gameCanvas {
+            border: 3px solid #1e3c72;
+            border-radius: 15px;
+            background: linear-gradient(to bottom, #87CEEB 0%, #98FB98 100%);
+            cursor: crosshair;
+            margin: 20px 0;
+        }
+
+        .game-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .control-btn {
+            background: #1e3c72;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(30, 60, 114, 0.3);
+        }
+
+        .control-btn:hover {
+            background: #2a5298;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(30, 60, 114, 0.4);
+        }
+
+        .control-btn:active {
+            transform: translateY(0);
+        }
+
+        .game-stats {
+            display: flex;
+            justify-content: space-around;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 2px solid #e9ecef;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #1e3c72;
+            display: block;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        .instructions {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .instructions h3 {
+            color: #856404;
+            margin-top: 0;
+        }
+
+        .instructions ul {
+            color: #856404;
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+
+        .instructions li {
+            margin: 5px 0;
+        }
+
+        .navigation {
+            background: #333;
+            padding: 15px 0;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: background-color 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            background-color: #1e3c72;
+        }
+
+        .power-meter {
+            width: 200px;
+            height: 20px;
+            background: #e9ecef;
+            border-radius: 10px;
+            margin: 10px auto;
+            overflow: hidden;
+            border: 2px solid #1e3c72;
+        }
+
+        .power-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #28a745 0%, #ffc107 50%, #dc3545 100%);
+            width: 0%;
+            transition: width 0.1s ease;
+        }
+
+        @media (max-width: 768px) {
+            .game-container {
+                margin: 10px;
+                padding: 20px;
+            }
+            
+            .game-header h1 {
+                font-size: 2rem;
+            }
+            
+            #gameCanvas {
+                width: 100%;
+                height: auto;
+            }
+            
+            .game-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <!-- Navigation -->
+        <nav class="navigation">
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="career.html">Career</a>
+                <a href="resume.html">Resume</a>
+                <a href="hobbies.html">Hobbies</a>
+                <a href="game.html">Games</a>
+                <a href="dicover.html">Discover</a>
+            </div>
+        </nav>
+
+        <!-- Game Header -->
+        <div class="game-header">
+            <h1>🏀 Basketball Shooting Game</h1>
+            <p>Test your shooting skills! Click and drag to aim, release to shoot!</p>
+        </div>
+
+        <!-- Game Canvas -->
+        <canvas id="gameCanvas" width="600" height="400"></canvas>
+
+        <!-- Power Meter -->
+        <div class="power-meter">
+            <div class="power-fill" id="powerFill"></div>
+        </div>
+        <p style="margin: 5px 0; color: #666;">Power: <span id="powerText">0%</span></p>
+
+        <!-- Game Controls -->
+        <div class="game-controls">
+            <button class="control-btn" onclick="startNewGame()">New Game</button>
+            <button class="control-btn" onclick="resetScore()">Reset Score</button>
+            <button class="control-btn" onclick="togglePause()">Pause/Resume</button>
+        </div>
+
+        <!-- Game Stats -->
+        <div class="game-stats">
+            <div class="stat-item">
+                <span class="stat-value" id="score">0</span>
+                <div class="stat-label">Score</div>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value" id="shots">0</span>
+                <div class="stat-label">Shots</div>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value" id="accuracy">0%</span>
+                <div class="stat-label">Accuracy</div>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value" id="streak">0</span>
+                <div class="stat-label">Streak</div>
+            </div>
+        </div>
+
+        <!-- Instructions -->
+        <div class="instructions">
+            <h3>🎯 How to Play:</h3>
+            <ul>
+                <li><strong>Aim:</strong> Click and drag from the basketball to aim your shot</li>
+                <li><strong>Power:</strong> The longer you hold, the more power you build up</li>
+                <li><strong>Shoot:</strong> Release the mouse to shoot the ball</li>
+                <li><strong>Score:</strong> Make shots to increase your score and accuracy</li>
+                <li><strong>Challenge:</strong> Try to build the longest shooting streak!</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="js/games.js"></script>
+</body>
+</html>
